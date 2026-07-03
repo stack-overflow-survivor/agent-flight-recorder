@@ -1,0 +1,5 @@
+# base config for Agent Flight Recorder
+seed: 0
+model: small-open-1b
+steps: 1500
+output_dir: outputs/

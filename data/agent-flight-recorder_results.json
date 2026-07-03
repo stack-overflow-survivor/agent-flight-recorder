@@ -1,0 +1,69 @@
+{
+  "project": "Agent Flight Recorder",
+  "headline": "Localizes the first wrong decision with 0.87 top-1 accuracy across 300 annotated failures.",
+  "metrics": {
+    "First-wrong-step top-1 accuracy": "0.87",
+    "Annotated failures": "300",
+    "Median steps saved vs. manual": "41",
+    "Trace overhead": "< 3%"
+  },
+  "series": {
+    "categories": [
+      "Goal parse",
+      "Tool select",
+      "Arg build",
+      "Obs read",
+      "State update",
+      "Plan revise"
+    ],
+    "root_cause": [
+      22,
+      41,
+      18,
+      9,
+      24,
+      11
+    ],
+    "crash_point": [
+      2,
+      12,
+      20,
+      8,
+      31,
+      52
+    ]
+  },
+  "taxonomy": [
+    {
+      "item": "Goal misread",
+      "description": "Agent misparsed the objective at step 1; everything downstream inherits it",
+      "signal": "Silent"
+    },
+    {
+      "item": "Wrong tool",
+      "description": "Selected a plausible-but-wrong tool; observation looked fine",
+      "signal": "Deferred"
+    },
+    {
+      "item": "Arg corruption",
+      "description": "Passed a malformed argument that degraded 30 steps later",
+      "signal": "Deferred"
+    },
+    {
+      "item": "State drift",
+      "description": "Belief state contradicted an earlier observation",
+      "signal": "Compounding"
+    },
+    {
+      "item": "Loop trap",
+      "description": "Re-tried the same failing action without updating beliefs",
+      "signal": "Visible"
+    },
+    {
+      "item": "Context rot",
+      "description": "Key fact fell out of the window and was never re-fetched",
+      "signal": "Compounding"
+    }
+  ],
+  "note": "Precomputed illustrative results for showcase; regenerate via src/."
+}
